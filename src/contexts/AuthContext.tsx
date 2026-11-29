@@ -10,7 +10,7 @@ import {
   getIdTokenResult
 } from 'firebase/auth';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { auth, db } from '../config/firebase';
+import { auth, db, firebaseConfigured } from '../config/firebase';
 
 type UserData = {
   email: string | null;
@@ -51,6 +51,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const googleProvider = new GoogleAuthProvider();
 
   const refreshUserData = async () => {
+    if (!firebaseConfigured || !auth || !db) {
+      setUserData(null);
+      return;
+    }
     if (!auth.currentUser) {
       setUserData(null);
       return;
@@ -60,6 +64,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const ensureUserDocument = async (currentUser: User) => {
+    if (!firebaseConfigured || !auth || !db) return;
     const userRef = doc(db, 'users', currentUser.uid);
     const userDoc = await getDoc(userRef);
     if (!userDoc.exists()) {
@@ -71,15 +76,33 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signup = async (email: string, password: string) => {
+    if (!auth) throw new Error('Firebase is not configured');
     await createUserWithEmailAndPassword(auth, email, password);
   };
 
-  const signupWithGoogle = async () => { await signInWithPopup(auth, googleProvider); };
-  const login = async (email: string, password: string) => { await signInWithEmailAndPassword(auth, email, password); };
-  const loginWithGoogle = async () => { await signInWithPopup(auth, googleProvider); };
-  const logout = async () => { await signOut(auth); setUserData(null); setIsAdmin(false); };
+  const signupWithGoogle = async () => {
+    if (!auth) throw new Error('Firebase is not configured');
+    await signInWithPopup(auth, googleProvider);
+  };
+  const login = async (email: string, password: string) => {
+    if (!auth) throw new Error('Firebase is not configured');
+    await signInWithEmailAndPassword(auth, email, password);
+  };
+  const loginWithGoogle = async () => {
+    if (!auth) throw new Error('Firebase is not configured');
+    await signInWithPopup(auth, googleProvider);
+  };
+  const logout = async () => {
+    if (auth) await signOut(auth);
+    setUserData(null);
+    setIsAdmin(false);
+  };
 
   useEffect(() => {
+    if (!firebaseConfigured || !auth) {
+      setLoading(false);
+      return;
+    }
     const unsubscribe = onAuthStateChanged(auth, async currentUser => {
       setUser(currentUser);
       try {
