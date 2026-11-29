@@ -26,7 +26,7 @@ function App() {
 
   return (
     <AuthProvider>
-      <Router>
+      <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
         <div className="App min-h-screen bg-gray-50">
           <Header />
           <Routes>
