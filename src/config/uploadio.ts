@@ -1,7 +1,7 @@
 // Upload.io configuration and utilities
 export const UPLOADIO_CONFIG = {
-  accountId: 'YOUR_UPLOADIO_ACCOUNT_ID',
-  publicApiKey: 'public_YOUR_UPLOADIO_ACCOUNT_IDApvVZh5j1AZYw9p9GaDzy',
+  accountId: import.meta.env.VITE_UPLOADIO_ACCOUNT_ID,
+  publicApiKey: import.meta.env.VITE_UPLOADIO_PUBLIC_API_KEY,
   get uploadUrl() {
     return `https://api.upload.io/v2/accounts/${this.accountId}/uploads/binary`;
   }
@@ -19,22 +19,24 @@ export interface UploadioResponse {
 }
 
 export const uploadImageToUploadio = async (file: File): Promise<string> => {
+  if (!UPLOADIO_CONFIG.accountId || !UPLOADIO_CONFIG.publicApiKey) {
+    throw new Error('Upload.io is not configured. Add your Upload.io credentials to .env.');
+  }
+
   try {
     const response = await fetch(UPLOADIO_CONFIG.uploadUrl, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${UPLOADIO_CONFIG.publicApiKey}`,
+        Authorization: `Bearer ${UPLOADIO_CONFIG.publicApiKey}`,
         'Content-Type': file.type
       },
       body: file
     });
-
     if (!response.ok) {
       const errorText = await response.text();
       console.error('Upload.io error response:', errorText);
       throw new Error(`Upload failed: ${response.status} ${response.statusText}`);
     }
-
     const result: UploadioResponse = await response.json();
     return result.fileUrl;
   } catch (error) {

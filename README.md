@@ -1,4 +1,4 @@
-# Shibam - دكاني
+# Shibam Market - شبام ماركت
 
 A comprehensive e-commerce platform for creating online stores in Libya, built with React, TypeScript, and Firebase. Ready for production deployment.
 
@@ -10,7 +10,7 @@ A comprehensive e-commerce platform for creating online stores in Libya, built w
 - **Product Management**: Add, edit, and delete products with image uploads
 - **WhatsApp Integration**: Direct ordering through WhatsApp
 - **Firebase Backend**: Authentication, Firestore database, and storage
-- **SADAD Payment Integration**: Local payment processing for Libya
+- **Payment Gateway Placeholder**: Subscription screen is prepared for a future server-side payment integration; no payment gateway is active by default
 - **Responsive Design**: Mobile-first approach with Tailwind CSS
 - **Multi-language Support**: Arabic and English with react-i18next
 - **Professional Shop Branding**: Logos, banners, and social media integration
@@ -25,7 +25,7 @@ A comprehensive e-commerce platform for creating online stores in Libya, built w
 - **Backend**: Firebase (Auth, Firestore, Storage)
 - **Routing**: React Router DOM
 - **Internationalization**: react-i18next
-- **Payment**: SADAD API integration
+- **Payment**: Payment gateway configuration point only; server-side verification and webhook integration are still required
 - **Icons**: Lucide React
 - **Image Upload**: Upload.io integration
 - **Performance**: Optimized builds and lazy loading
@@ -36,7 +36,7 @@ A comprehensive e-commerce platform for creating online stores in Libya, built w
 
 - Node.js 18+ and npm
 - Firebase account and project
-- SADAD payment gateway credentials
+- Payment gateway credentials, once a supported server-side integration is implemented
 
 ### Installation
 
@@ -101,7 +101,7 @@ npm run type-check
     status: 'active' | 'inactive' | 'payment_pending' | 'cancelled';
     planId: string;
     subscriptionEndDate: timestamp;
-    sadadTransactionId: string;
+    paymentTransactionId?: string;
   };
 }
 ```
@@ -171,13 +171,13 @@ npm run type-check
 
 ### Authentication
 - Email/password and Google authentication
-- Protected routes based on subscription status
+- Protected routes based on authentication; subscription enforcement must be connected to a verified backend payment state
 - Automatic redirection based on user state
 
 ### Payment Processing
-- SADAD API integration for local payments
-- Subscription status management
-- Payment validation and error handling
+- Subscription page and data model prepared for integration
+- No SADAD or other payment gateway is connected in this client-only repository
+- Subscription activation must be performed by a trusted backend/webhook after payment verification; the browser cannot activate it
 
 ### Shop Management
 - Create shop with custom URL slug

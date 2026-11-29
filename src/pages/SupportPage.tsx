@@ -9,16 +9,18 @@ import {
   ChevronDown,
   ChevronUp
 } from 'lucide-react';
+import { APP_CONFIG } from '../config/constants';
 
 const SupportPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const [openFaq, setOpenFaq] = React.useState<number | null>(null);
 
-  const supportWhatsApp = "218921361748";
+  const supportWhatsApp = APP_CONFIG.supportWhatsApp;
+  const supportEmail = APP_CONFIG.supportEmail;
 
   const handleWhatsAppSupport = () => {
     const message = i18n.language === 'ar' 
-      ? 'مرحباً، أحتاج مساعدة في منصة دكاني'
+      ? 'مرحباً، أحتاج مساعدة في منصة شبام'
       : 'Hello, I need help with Shibam platform';
     const whatsappUrl = `https://wa.me/${supportWhatsApp}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
@@ -99,11 +101,10 @@ const SupportPage: React.FC = () => {
               <h3 className="text-lg font-semibold text-gray-900 mb-2">
                 {t('support.email')}
               </h3>
-              <p className="text-gray-600 mb-4">
-                shibam2026@gmail.com
-              </p>
+              <p className="text-gray-600 mb-4">{supportEmail || '—'}</p>
               <a
-                href="mailto:shibam2026@gmail.com"
+                href={supportEmail ? `mailto:${supportEmail}` : undefined}
+                aria-disabled={!supportEmail}
                 className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold inline-block"
               >
                 {i18n.language === 'ar' ? 'إرسال إيميل' : 'Send Email'}

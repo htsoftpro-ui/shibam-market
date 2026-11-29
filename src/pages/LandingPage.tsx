@@ -6,7 +6,7 @@ import { Store, Smartphone, MessageCircle, Zap, ShoppingBag, Search } from 'luci
 
 const LandingPage: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const { user, userData } = useAuth();
+  const { user, userData, isAdmin } = useAuth();
 
   const features = [
     {
@@ -51,7 +51,7 @@ const LandingPage: React.FC = () => {
                 {t('hero.cta')}
               </Link>
             )}
-            {user && user.email !== 'shibam2026@gmail.com' && (
+            {user && !isAdmin && (
               <Link
                 to="/dashboard"
                 className="inline-block bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg"
@@ -59,7 +59,7 @@ const LandingPage: React.FC = () => {
                 {i18n.language === 'ar' ? 'انتقل إلى لوحة التحكم' : 'Go to Dashboard'}
               </Link>
             )}
-            {user && user.email === 'shibam2026@gmail.com' && (
+            {user && isAdmin && (
               <Link
                 to="/dashboard"
                 className="inline-block bg-purple-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-purple-700 transition-colors shadow-lg"
@@ -146,7 +146,7 @@ const LandingPage: React.FC = () => {
           </h2>
           <p className="text-xl mb-8 opacity-90">
             {i18n.language === 'ar' 
-              ? 'انضم إلى آلاف التجار الذين يثقون بدكاني'
+              ? 'انضم إلى آلاف التجار الذين يثقون بشبام'
               : 'Join thousands of merchants who trust Shibam'
             }
           </p>
@@ -158,7 +158,7 @@ const LandingPage: React.FC = () => {
               {t('hero.cta')}
             </Link>
           )}
-          {user && user.email !== 'shibam2026@gmail.com' && (
+          {user && !isAdmin && (
             <Link
               to="/dashboard"
               className="inline-block bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-50 transition-colors shadow-lg"
@@ -166,7 +166,7 @@ const LandingPage: React.FC = () => {
               {i18n.language === 'ar' ? 'انتقل إلى لوحة التحكم' : 'Go to Dashboard'}
             </Link>
           )}
-          {user && user.email === 'shibam2026@gmail.com' && (
+          {user && isAdmin && (
             <Link
               to="/dashboard"
               className="inline-block bg-white text-purple-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-50 transition-colors shadow-lg"

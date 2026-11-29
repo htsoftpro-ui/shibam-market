@@ -108,7 +108,7 @@ interface Rating {
 
 const DashboardPage: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const [activeTab, setActiveTab] = useState<'overview' | 'shop' | 'products' | 'analytics' | 'admin'>('overview');
   const [shop, setShop] = useState<Shop | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
@@ -150,7 +150,6 @@ const DashboardPage: React.FC = () => {
     category: ''
   });
 
-  const isAdmin = user?.email === 'shibam2026@gmail.com';
 
   useEffect(() => {
     if (user) {

@@ -203,7 +203,7 @@ const ShopPage: React.FC = () => {
     
     const title = product 
       ? `${product.productName} - ${shop?.shopName}`
-      : `${shop?.shopName} - دكاني`;
+      : `${shop?.shopName} - شبام`;
 
     if (navigator.share) {
       try {

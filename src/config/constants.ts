@@ -1,11 +1,11 @@
 // App Configuration Constants
 export const APP_CONFIG = {
-  name: 'دكاني - Shibam',
+  name: 'شبام - Shibam',
   version: '1.0.0',
   description: 'منصة إنشاء المتاجر الإلكترونية في ليبيا',
-  url: import.meta.env.VITE_APP_URL || 'https://shibam.ly',
-  supportWhatsApp: import.meta.env.VITE_SUPPORT_WHATSAPP || '218921361748',
-  supportEmail: import.meta.env.VITE_SUPPORT_EMAIL || 'shibam2026@gmail.com'
+  url: import.meta.env.VITE_APP_URL || '',
+  supportWhatsApp: import.meta.env.VITE_SUPPORT_WHATSAPP || '',
+  supportEmail: import.meta.env.VITE_SUPPORT_EMAIL || ''
 };
 
 // Subscription Configuration
@@ -49,17 +49,11 @@ export const IMAGE_CONFIG = {
   maxHeight: 1200
 };
 
-// Admin Configuration
-export const ADMIN_CONFIG = {
-  adminEmails: ['shibam2026@gmail.com'],
-  isAdmin: (email: string) => ADMIN_CONFIG.adminEmails.includes(email)
-};
-
 // SEO Configuration
 export const SEO_CONFIG = {
-  defaultTitle: 'دكاني - أنشئ متجرك الإلكتروني',
-  defaultDescription: 'منصة دكاني تتيح لك إنشاء متجرك الإلكتروني المهني في دقائق. ابدأ البيع عبر الإنترنت في ليبيا اليوم.',
-  keywords: 'متجر إلكتروني، ليبيا، تجارة إلكترونية، دكاني، بيع أونلاين',
+  defaultTitle: 'شبام - أنشئ متجرك الإلكتروني',
+  defaultDescription: 'منصة شبام تتيح لك إنشاء متجرك الإلكتروني المهني في دقائق. ابدأ البيع عبر الإنترنت في ليبيا اليوم.',
+  keywords: 'متجر إلكتروني، ليبيا، تجارة إلكترونية، شبام، بيع أونلاين',
   ogImage: '/og-image.jpg',
   twitterCard: 'summary_large_image'
 };

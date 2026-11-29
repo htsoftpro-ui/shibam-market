@@ -1,122 +1,103 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { 
-  User, 
-  onAuthStateChanged, 
-  signInWithEmailAndPassword, 
-  createUserWithEmailAndPassword, 
+import {
+  User,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
   signOut,
   GoogleAuthProvider,
-  signInWithPopup
+  signInWithPopup,
+  getIdTokenResult
 } from 'firebase/auth';
-import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '../config/firebase';
-import { useNavigate } from 'react-router-dom';
 
-interface UserData {
-  email: string;
-  createdAt: any;
-}
+type UserData = {
+  email: string | null;
+  createdAt?: unknown;
+  subscription?: {
+    status?: string;
+    planId?: string;
+    subscriptionEndDate?: unknown;
+  };
+};
 
 interface AuthContextType {
   user: User | null;
   userData: UserData | null;
   loading: boolean;
+  isAdmin: boolean;
   login: (email: string, password: string) => Promise<void>;
   signup: (email: string, password: string) => Promise<void>;
   loginWithGoogle: () => Promise<void>;
   signupWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
+  refreshUserData: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within an AuthProvider');
   return context;
 };
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [userData, setUserData] = useState<UserData | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
-
   const googleProvider = new GoogleAuthProvider();
 
-  const fetchUserData = async (userId: string) => {
-    try {
-      const userDoc = await getDoc(doc(db, 'users', userId));
-      if (userDoc.exists()) {
-        const data = userDoc.data() as UserData;
-        setUserData(data);
-      }
-    } catch (error) {
-      console.error('Error fetching user data:', error);
+  const refreshUserData = async () => {
+    if (!auth.currentUser) {
+      setUserData(null);
+      return;
     }
+    const userDoc = await getDoc(doc(db, 'users', auth.currentUser.uid));
+    setUserData(userDoc.exists() ? userDoc.data() as UserData : null);
   };
 
-  const createUserDocument = async (user: User) => {
-    const userDoc = await getDoc(doc(db, 'users', user.uid));
+  const ensureUserDocument = async (currentUser: User) => {
+    const userRef = doc(db, 'users', currentUser.uid);
+    const userDoc = await getDoc(userRef);
     if (!userDoc.exists()) {
-      await setDoc(doc(db, 'users', user.uid), {
-        email: user.email,
-        createdAt: serverTimestamp()
-      });
+      await setDoc(userRef, { email: currentUser.email, createdAt: serverTimestamp() });
     }
-    await fetchUserData(user.uid);
+    await refreshUserData();
+    const token = await getIdTokenResult(currentUser);
+    setIsAdmin(token.claims.admin === true);
   };
 
   const signup = async (email: string, password: string) => {
     await createUserWithEmailAndPassword(auth, email, password);
   };
 
-  const signupWithGoogle = async () => {
-    await signInWithPopup(auth, googleProvider);
-  };
-
-  const login = async (email: string, password: string) => {
-    await signInWithEmailAndPassword(auth, email, password);
-  };
-
-  const loginWithGoogle = async () => {
-    await signInWithPopup(auth, googleProvider);
-  };
-
-  const logout = async () => {
-    await signOut(auth);
-    setUserData(null);
-  };
+  const signupWithGoogle = async () => { await signInWithPopup(auth, googleProvider); };
+  const login = async (email: string, password: string) => { await signInWithEmailAndPassword(auth, email, password); };
+  const loginWithGoogle = async () => { await signInWithPopup(auth, googleProvider); };
+  const logout = async () => { await signOut(auth); setUserData(null); setIsAdmin(false); };
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        setUser(user);
-        await fetchUserData(user.uid);
-      } else {
-        setUser(user);
+    const unsubscribe = onAuthStateChanged(auth, async currentUser => {
+      setUser(currentUser);
+      try {
+        if (currentUser) await ensureUserDocument(currentUser);
+        else { setUserData(null); setIsAdmin(false); }
+      } catch (error) {
+        console.error('Error loading authenticated user:', error);
         setUserData(null);
-      }
-      setLoading(false);
+      } finally { setLoading(false); }
     });
-
     return unsubscribe;
   }, []);
 
-  const value: AuthContextType = {
-    user,
-    userData,
-    loading,
-    login,
-    signup,
-    loginWithGoogle,
-    signupWithGoogle,
-    logout,
-  };
-
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider value={{
+      user, userData, loading, isAdmin, login, signup, loginWithGoogle,
+      signupWithGoogle, logout, refreshUserData
+    }}>
       {!loading && children}
     </AuthContext.Provider>
   );

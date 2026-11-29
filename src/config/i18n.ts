@@ -14,11 +14,11 @@ const resources = {
       "support": "الدعم الفني",
       
       // Landing Page
-      "welcome": "مرحباً بك في دكاني",
+      "welcome": "مرحباً بك في شبام",
       "hero.title": "أنشئ متجرك الإلكتروني بسهولة",
-      "hero.subtitle": "منصة دكاني تتيح لك إنشاء متجرك الإلكتروني المهني في دقائق",
+      "hero.subtitle": "منصة شبام تتيح لك إنشاء متجرك الإلكتروني المهني في دقائق",
       "hero.cta": "أنشئ متجرك الآن مجاناً",
-      "features.title": "لماذا دكاني؟",
+      "features.title": "لماذا شبام؟",
       "features.easy": "سهل الاستخدام",
       "features.easy.desc": "واجهة بسيطة وسهلة للجميع",
       "features.mobile": "متوافق مع الموبايل",
@@ -148,7 +148,7 @@ const resources = {
       "shop.whatsapp.message": "مرحباً {shopName}، أود طلب المنتج التالي: {productName}",
       
       // Marketplace
-      "marketplace.title": "سوق دكاني",
+      "marketplace.title": "سوق شبام",
       "marketplace.subtitle": "اكتشف آلاف المنتجات من متاجر ليبية مختلفة",
       "marketplace.search": "ابحث عن المنتجات أو المتاجر...",
       "marketplace.categories": "الفئات",
@@ -168,13 +168,13 @@ const resources = {
       "support.hours.time": "24/7 - طوال الأسبوع",
       "support.faq": "الأسئلة الشائعة",
       "support.faq.q1": "كيف أنشئ متجري؟",
-      "support.faq.a1": "بعد التسجيل ودفع الاشتراك، يمكنك إنشاء متجرك من لوحة التحكم",
+      "support.faq.a1": "بعد التسجيل وإعداد بوابة الدفع وتفعيل الاشتراك من جهة موثوقة، يمكنك إنشاء متجرك من لوحة التحكم",
       "support.faq.q2": "كيف أضيف منتجات؟",
       "support.faq.a2": "من لوحة التحكم، اضغط على 'إضافة منتج جديد' وأدخل بيانات المنتج",
       "support.faq.q3": "كيف يتم استلام الطلبات؟",
       "support.faq.a3": "الطلبات تصل مباشرة عبر واتساب على الرقم المسجل في متجرك",
       "support.faq.q4": "ماذا لو نسيت تجديد الاشتراك؟",
-      "support.faq.a4": "سيتم إيقاف المتجر مؤقتاً حتى تجديد الاشتراك، وستحتفظ ببياناتك",
+      "support.faq.a4": "بعد ربط نظام اشتراكات موثوق، يمكن للنظام تطبيق سياسة التجديد مع الحفاظ على بيانات متجرك",
       
       // Common
       "loading": "جاري التحميل...",
@@ -352,13 +352,13 @@ const resources = {
       "support.hours.time": "24/7 - All Week",
       "support.faq": "Frequently Asked Questions",
       "support.faq.q1": "How do I create my shop?",
-      "support.faq.a1": "After registration and payment, you can create your shop from the dashboard",
+      "support.faq.a1": "After registration and verified activation through a configured payment gateway, you can create your shop from the dashboard",
       "support.faq.q2": "How do I add products?",
       "support.faq.a2": "From the dashboard, click 'Add New Product' and enter product details",
       "support.faq.q3": "How do I receive orders?",
       "support.faq.a3": "Orders come directly via WhatsApp to the number registered in your shop",
       "support.faq.q4": "What if I forget to renew my subscription?",
-      "support.faq.a4": "Your shop will be temporarily disabled until renewal, but your data is preserved",
+      "support.faq.a4": "Once a trusted subscription system is connected, its renewal policy can be applied while preserving your shop data",
       
       // Common
       "loading": "Loading...",

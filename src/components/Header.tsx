@@ -21,7 +21,7 @@ const Header: React.FC = () => {
         <div className="flex justify-between items-center h-16">
           <Link to="/marketplace" className="flex items-center space-x-2 space-x-reverse">
             <Store className="h-8 w-8 text-blue-600" />
-            <span className="text-2xl font-bold text-gray-900">دكاني</span>
+            <span className="text-2xl font-bold text-gray-900">شبام</span>
           </Link>
           
           {/* Navigation Links */}

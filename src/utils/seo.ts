@@ -1,6 +1,6 @@
 // SEO Utilities
 export const updatePageTitle = (title: string, shopName?: string) => {
-  const baseTitle = 'دكاني - Shibam';
+  const baseTitle = 'شبام - Shibam';
   let fullTitle = title;
   
   if (shopName) {

@@ -2,59 +2,48 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Helper function to check if a user is logged in
-    function isSignedIn() {
-      return request.auth != null;
+    function isSignedIn() { return request.auth != null; }
+    function isAdmin() { return isSignedIn() && request.auth.token.admin == true; }
+    function ownsShop(shopId) {
+      return isSignedIn() && exists(/databases/$(database)/documents/shops/$(shopId)) &&
+        get(/databases/$(database)/documents/shops/$(shopId)).data.ownerId == request.auth.uid;
     }
 
-    // Helper function to check if user is admin
-    function isAdmin() {
-      return isSignedIn() && request.auth.token.email == 'shibam2026@gmail.com';
-    }
-
-    // === USERS Collection Rules (Unchanged) ===
     match /users/{userId} {
-      allow read, update: if isSignedIn() && request.auth.uid == userId;
-      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.data.email == request.auth.token.email;
+      // Subscription state must be written by a trusted server/payment webhook, not the browser.
+      allow update: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['updatedAt']);
     }
 
-    // === SHOPS Collection Rules (Unchanged) ===
     match /shops/{shopId} {
       allow read: if true;
-      allow create, update, delete: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.ownerId == request.auth.uid &&
+        request.resource.data.ownerId == resource.data.ownerId;
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
     }
 
-    // === PRODUCTS Collection Rules (Unchanged) ===
     match /products/{productId} {
-      // ANYONE can read product data.
       allow read: if true;
-      // ONLY the shop owner can create and update products for their shop.
-      allow create, update: if isSignedIn() && get(/databases/$(database)/documents/shops/$(request.resource.data.shopId)).data.ownerId == request.auth.uid;
-      // ONLY the shop owner can delete products from their shop.
-      allow delete: if isSignedIn() && (
-        isAdmin() || 
-        (resource.data.shopId is string && exists(/databases/$(database)/documents/shops/$(resource.data.shopId)) && get(/databases/$(database)/documents/shops/$(resource.data.shopId)).data.ownerId == request.auth.uid)
-      );
+      allow create: if ownsShop(request.resource.data.shopId);
+      allow update: if ownsShop(resource.data.shopId) &&
+        request.resource.data.shopId == resource.data.shopId;
+      allow delete: if isAdmin() || ownsShop(resource.data.shopId);
     }
 
-    // === NEW: RATINGS Collection Rules ===
     match /ratings/{ratingId} {
-      // ANYONE can read the ratings. This is required for public shop
-      // pages to calculate and display the average rating.
       allow read: if true;
-
-      // A user can CREATE a rating only if they are signed in AND
-      // the 'userId' field in the rating document they are creating
-      // is their own user ID. This prevents faking ratings for others.
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-
-      // A user can UPDATE or DELETE a rating only if they are the original
-      // user who created it.
-      allow update, delete: if isSignedIn() && (
-        resource.data.userId == request.auth.uid ||
-        get(/databases/$(database)/documents/shops/$(get(/databases/$(database)/documents/products/$(resource.data.productId)).data.shopId)).data.ownerId == request.auth.uid
-      );
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid &&
+        request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5 &&
+        request.resource.data.productId is string;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid &&
+        request.resource.data.userId == resource.data.userId &&
+        request.resource.data.productId == resource.data.productId &&
+        request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5;
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
     }
   }
 }

@@ -256,7 +256,7 @@ const MarketplacePage: React.FC = () => {
           <div className="text-center">
             <ShoppingBag className="mx-auto h-16 w-16 mb-4" />
             <h1 className="text-4xl font-bold mb-4">
-              {i18n.language === 'ar' ? 'سوق دكاني' : 'Shibam Marketplace'}
+              {i18n.language === 'ar' ? 'سوق شبام' : 'Shibam Marketplace'}
             </h1>
             <p className="text-xl opacity-90 mb-8">
               {i18n.language === 'ar' 

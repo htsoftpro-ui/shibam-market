@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { AuthProvider } from './contexts/AuthContext';
 import Header from './components/Header';
 import ProtectedRoute from './components/ProtectedRoute';
-import LoadingSpinner from './components/LoadingSpinner';
 import ToastContainer from './components/ToastContainer';
 import LandingPage from './pages/LandingPage';
 import MarketplacePage from './pages/MarketplacePage';
@@ -14,6 +13,7 @@ import DashboardPage from './pages/DashboardPage';
 import ShopPage from './pages/ShopPage';
 import SupportPage from './pages/SupportPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import SubscriptionPage from './pages/SubscriptionPage';
 
 function App() {
   const { i18n } = useTranslation();
@@ -38,7 +38,8 @@ function App() {
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+            <Route path="/subscribe" element={<ProtectedRoute><SubscriptionPage /></ProtectedRoute>} />
             <Route path="/shop/:shopUrlSlug" element={<ShopPage />} />
           </Routes>
           <ToastContainer />
